@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приключенска Рулетка България</title>
+<style>
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #2a2a72, #009ffd);
+  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#wheel {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 10px solid #fff;
+  position: relative;
+  overflow: hidden;
+  transform: rotate(0deg);
+  transition: transform 5s cubic-bezier(0.33, 1, 0.68, 1);
+  margin-bottom: 20px;
+}
+
+.segment {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 0%;
+  text-align: right;
+  padding-right: 10px;
+  box-sizing: border-box;
+  font-size: 10px;
+  font-weight: bold;
+  color: #000;
+}
+
+#pointer {
+  width: 0; 
+  height: 0; 
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 30px solid red;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff6600;
+  color: #fff;
+}
+
+#result {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  text-align: center;
+  max-width: 300px;
+}
+</style>
+</head>
+<body>
+
+<h1>Приключенска Рулетка България</h1>
+<div id="pointer"></div>
+<div id="wheel"></div>
+<button onclick="spinWheel()">Завърти колелото!</button>
+<p id="result"></p>
+
+<script>
+const activities = [
+"Разходка до Витоша","Тайна уличка в София","Водопад Бовска река","Панорамна гледка Пловдив",
+"Мини-квест в стария град Велико Търново","Посети скрита библиотека","Каяк на язовир Панчарево",
+"Нощен градски фото-челъндж","Микро-пикник в парк","Гледай изгрев на Черни връх",
+"Събиране на гъби в Родопите","Разходка по плажа в Созопол","Посети крепостта Царевец",
+"Велосипедна обиколка на София","Пикник край река Марица","Каньонинг в Струма","Пеш тур до Рила езера",
+"Фото мисия в Стария Пловдив","Скрити улични графити в София","Йога сутрин на Витоша",
+"Нощен преход по Пирин","Пътека на здравето в Банкя","Разходка с лодка в Копринка","Градски скрити кафета",
+"Посещение на ферма с животни","Мини-квест в Бургас","Разходка по стари мостове в Русе",
+"Микро-екскурзия до Шуменска крепост","Скално катерене на Лакатник","Риболов на язовир Искър",
+"Събиране на билки край Тетевен","Тематичен уикенд в Етъра","Гледай залез на морето",
+"Фото мисия в Копривщица","Разходка в Софийската ботаническа градина","Пешеходен тур в Пловдив",
+"Каяк в язовир Батак","Скрита галерия в Пловдив","Слушай музика на открито","Градски приключенски челъндж",
+"Велосипеден тур в Родопите","Пикник на хълма Лъвов мост","Разходка в Природен парк Витоша",
+"Мини-квест в Стара Загора","Посети тайната пещера","Фото мисия в Созопол","Риболов на Черни Лом",
+"Разходка на плажа Корал","Пешеходен тур до Копривщица","Градски арт челъндж в Пловдив"
+];
+
+const wheel = document.getElementById('wheel');
+const resultText = document.getElementById('result');
+const segmentAngle = 360 / activities.length;
+
+// генерираме цветни сегменти
+activities.forEach((activity, index) => {
+  const seg = document.createElement('div');
+  seg.className = 'segment';
+  seg.style.transform = `rotate(${index * segmentAngle}deg)`;
+  // рандом цвят
+  const hue = Math.floor(Math.random() * 360);
+  seg.style.background = `hsl(${hue}, 70%, 60%)`;
+  seg.textContent = activity;
+  wheel.appendChild(seg);
+});
+
+function spinWheel() {
+  const spins = Math.floor(Math.random() * 5000) + 2000;
+  wheel.style.transform = `rotate(${spins}deg)`;
+  setTimeout(() => {
+    const finalDeg = spins % 360;
+    const selectedIndex = Math.floor((360 - finalDeg) / segmentAngle) % activities.length;
+    resultText.textContent = "Трябва да направиш: " + activities[selectedIndex];
+  }, 5000);
+}
+</script>
+
+</body>
+</html>
